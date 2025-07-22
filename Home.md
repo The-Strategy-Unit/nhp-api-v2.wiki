@@ -20,6 +20,7 @@ Either at the Python command prompt or in a notebook:
 from run_model.helpers import create_model_run, validate_params
 import json
 import time
+from pprint import pprint
 
 # optional
 from status.list_current_model_runs import get_current_model_runs
@@ -41,8 +42,7 @@ time.sleep(10)
 # %%
 # optional: check which runs are currently in progress
 
-get_current_model_runs()
-
+pprint(get_current_model_runs())
 
 ```
 
