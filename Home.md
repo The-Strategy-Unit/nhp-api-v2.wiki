@@ -19,15 +19,16 @@ Either at the Python command prompt or in a notebook:
 
 from run_model.helpers import create_model_run, validate_params
 import json
-
-# current model version
-ver = "v3.6"
+import time
 
 # optional
 from status.list_current_model_runs import get_current_model_runs
 
-with open("my-scenario-params.json", "r", encoding="UTF-8") as f:
-  p = json.load(f)
+with open("params.json", "r", encoding="UTF-8") as f:
+    p = json.load(f)
+
+# get model version from params
+ver = p["app_version"]
 
 # you may optionally validate your params JSON file before sending it
 validate_params(p, ver)
@@ -35,8 +36,13 @@ validate_params(p, ver)
 # if there are no validation errors:
 create_model_run(p, ver)
 
+time.sleep(10)
+
+# %%
 # optional: check which runs are currently in progress
+
 get_current_model_runs()
+
 
 ```
 
